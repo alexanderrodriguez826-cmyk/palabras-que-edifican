@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0503">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Edifican">
+<title>Palabras que Edifican · Rango 3</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cinzel.woff2">
+<link rel="stylesheet" href="styles.css">
+<script defer src="cadena.js"></script>
+<script defer src="arte.js"></script>
+<script defer src="sonido.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-view="home">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="audio" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.6 2.4-2 .99-2.45-.5-2.1 3.58 1.75 1.9v3.26l-1.75 1.9 2.1 3.58 2.45-.5 2 .99L10 22h4l.6-2.4 2-.99 2.45.5 2.1-3.58-1.75-1.9v-3.26l1.75-1.9-2.1-3.58-2.45.5-2-.99L14 2z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1C15 8 6 9 8 14q-2-1-2-5c-7 8 0 14 5 14-5-4 2-6 1-10 4 4 5 7 1 10 9-1 10-11 6-15 0 3-1 4-2 5q2-8-5-12"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<div id="world" aria-hidden="true"><canvas id="sky"></canvas><div id="aura"></div></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div id="spark" aria-hidden="true"></div>
+<nav aria-label="Controles">
+<button id="sound" aria-label="Silenciar"><svg><use href="#audio"/></svg></button>
+<button id="full" aria-label="Pantalla completa"><svg><use href="#expand"/></svg></button>
+<button id="settings" aria-label="Menú"><svg><use href="#gear"/></svg></button>
+</nav>
+<main>
+<section id="home" aria-label="Portada">
+<div class="hero">
+<div class="brand burn">RANGO 3</div>
+<div class="tag"><i></i>Dinámica N.º 1<i></i></div>
+<h1><span class="burn">PALABRAS QUE</span><span class="burn">EDIFICAN</span></h1>
+<div class="divider"><i></i><svg><use href="#book"/></svg><i></i></div>
+<blockquote class="verse"></blockquote>
+<button class="primary" id="start"><svg><use href="#flame"/></svg>Comenzar<svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section id="inspire" hidden aria-label="Frase de inspiración">
+<div class="tag"><i></i>Inspiración<i></i></div>
+<div id="metals">Dios no pide vasos <span class="gold">de oro…</span><br>…ni <span class="silver">de plata.</span></div>
+<div id="climax">Dios pide<div class="burn">VASOS RENDIDOS.</div></div>
+<div class="by">— Kathryn Kuhlman (1907–1976)</div>
+<button id="skip" class="quiet">Toca para saltar</button>
+<button id="continue" class="primary">Continuar <svg><use href="#flame"/></svg></button>
+</section>
+<section id="register" hidden>
+<div class="registerBox">
+<div class="tag"><i></i>Rango 3<i></i></div>
+<h2>¿Quiénes participan?</h2>
+<form id="addForm" autocomplete="off">
+<input id="name" placeholder="Nombre del participante" aria-label="Nombre del participante" enterkeyhint="done">
+<button class="primary">Agregar</button>
+<button id="paste" type="button">Pegar lista</button>
+</form>
+<div class="bar"><strong id="count" aria-live="polite"></strong><label><svg><use href="#search"/></svg><input id="find" type="search" placeholder="Buscar" aria-label="Buscar participante"></label></div>
+<div id="chips"></div>
+<button class="primary" id="draw"><svg><use href="#flame"/></svg>Realizar sorteo</button>
+</div>
+</section>
+<section id="round" hidden>
+<header><div class="burn">RANGO 3</div><div class="tag"><i></i>Dinámica N.º 1<i></i></div><div class="burn">PALABRAS QUE EDIFICAN</div></header>
+<div class="meter"><div id="step"></div><div class="track"><div id="fuse"></div></div></div>
+<h2 id="turn"></h2>
+<div id="waiting">
+<p>¿A quién bendecirás hoy?</p>
+<button id="ignite"><canvas id="fire" aria-hidden="true"></canvas><span>Toca la llama</span></button>
+</div>
+<div id="reveal" hidden>
+<div id="recipient" aria-live="polite"></div>
+<div class="card"><strong id="blessing"></strong>
+<p>Declara sobre su vida una palabra de fe: un versículo bíblico y lo que el corazón de Dios desea para él o ella. Háblale con fe, mirándole a los ojos, y edifícale.</p></div>
+<button id="idea" class="quiet">💡 ¿Necesitas inspiración?</button>
+<div id="ref" aria-live="polite"></div>
+<button id="next" class="primary">Siguiente turno <svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section id="finish" hidden>
+<canvas id="column" aria-hidden="true"></canvas>
+<h2><span class="burn">¡Todos han bendecido</span><span class="burn">y todos han sido bendecidos!</span></h2>
+<blockquote class="verse"></blockquote>
+<div class="closing">Dios no pide vasos <span class="gold">de oro</span> ni <span class="silver">de plata.</span><br>Dios pide <span class="burn">vasos rendidos.</span>
+<div class="by">— Kathryn Kuhlman (1907–1976)</div></div>
+<div class="actions"><button id="summary">Ver resumen</button><button id="again" class="primary">Nuevo sorteo con los mismos participantes</button><button id="clear">Empezar de cero</button></div>
+</section>
+</main>
+<dialog aria-labelledby="dialogTitle"><div class="head"><h2 id="dialogTitle"></h2><button aria-label="Cerrar" id="close">×</button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="flash" aria-hidden="true"></div>
+</body>
+</html>
